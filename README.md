@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="logo.png" alt="NKPNT-LiveCore Logo" width="150" height="150" />
+  <img src="1.png" alt="NKPNT-LiveCore Logo" width="150" height="150" />
 
   <h1>NKPNT-LiveCore</h1>
   <p>
