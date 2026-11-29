@@ -10,7 +10,7 @@
 
   <p>
     <a href="https://github.com/nkpntsto/LiveCore-Homework-Tiktok-by-NKPNT-STUDIO/releases/latest">
-      <img src="https://img.shields.io/github/v/release/NKPNT/NKPNT-LiveCore?style=for-the-badge&color=00d2ff&label=Latest%20Release" alt="Latest Release" />
+      <img src="https://img.shields.io/github/v/release/nkpntsto/LiveCore-Homework-Tiktok-by-NKPNT-STUDIO?style=for-the-badge&color=00d2ff&label=Latest%20Release" alt="Latest Release" />
     </a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20(64--bit)-3b82f6?style=for-the-badge&logo=windows" alt="Windows" />
     <img src="https://img.shields.io/badge/License-MIT-05ffa1?style=for-the-badge" alt="License" />
@@ -65,11 +65,54 @@
 
 ---
 
-## 🎥 วิธีเพิ่มแจ้งเตือนเข้า OBS Studio / TikTok Live Studio
+## 🎥 วิธีเพิ่มแจ้งเตือนและเมนูเข้า OBS Studio / TikTok LIVE Studio
 
-1. เปิดโปรแกรม **NKPNT-LiveCore** แล้วกดปุ่ม **"คัดลอกลิงก์"** ตรงแถบ `OBS Overlay: http://192.168.x.x:8989/obs` ด้านบน
-2. ใน OBS Studio กด **`+` > `Browser`**
-3. วางลิงก์ที่คัดลอกลงในช่อง URL ตั้งขนาด `1920 x 1080` แล้วกด OK (พื้นหลังจะโปร่งใสอัตโนมัติ)
+ระบบรองรับการแยกหน้า Overlay อิสระ พร้อมแผงปรับแต่งสี, ขนาดตัวอักษร, ความทึบ, มุมโค้ง และหัวข้อแบบเรียลไทม์ในแท็บ **ตั้งค่า OBS & LAN API**:
+
+- **OBS-Chat (แชทสดอย่างเดียว):**
+  - OBS Studio: `http://<LAN-IP>:8989/obs-chat`
+  - TikTok LIVE Studio (แก้ Invalid URL): `http://<LAN-IP>.nip.io:8989/obs-chat` หรือ `http://localhost:8989/obs-chat`
+- **OBS-Gift (ป้ายตารางเมนูอย่างเดียว — บอกว่าส่ง/ทำอะไรแล้วได้อะไร):**
+  - OBS Studio: `http://<LAN-IP>:8989/obs-gift`
+  - TikTok LIVE Studio (แก้ Invalid URL): `http://<LAN-IP>.nip.io:8989/obs-gift` หรือ `http://localhost:8989/obs-gift`
+- **OBS-GiftSend (แจ้งเตือนตอนมีคนส่งของขวัญ/ทำเงื่อนไข — แยกตำแหน่งวางได้อิสระ):**
+  - OBS Studio: `http://<LAN-IP>:8989/obs-giftsend`
+  - TikTok LIVE Studio (แก้ Invalid URL): `http://<LAN-IP>.nip.io:8989/obs-giftsend` หรือ `http://localhost:8989/obs-giftsend`
+
+---
+
+## 📋 ประวัติการอัปเดต (Changelog)
+
+### `v1.0.1` (Latest)
+- **แยก OBS Overlay เป็น `OBS-Chat` (`/obs-chat`) และ `OBS-Gift` (`/obs-gift`)** พร้อมแผงปรับแต่งรูปแบบ (สีพื้นหลัง, ความโปร่งใส, สีหลัก, ขนาดฟอนต์, มุมโค้ง, หัวข้อเมนู, โหมดแสดงผล) อัปเดตเข้า OBS แบบเรียลไทม์ + ลิงก์ `.nip.io` สำหรับ TikTok LIVE Studio
+- **แยก OBS Overlay ชัดเจน 3 หน้า**: `OBS-Chat` (`/obs-chat` แชทสด), `OBS-Gift` (`/obs-gift` ป้ายเมนูรายการ) และ `OBS-GiftSend` (`/obs-giftsend` แจ้งเตือนตอนมีคนส่งของขวัญ/ทำเงื่อนไข แยกวางตำแหน่งได้อิสระ) พร้อมแผงปรับแต่งรูปแบบ (สีพื้นหลัง, ความโปร่งใส, สีหลัก, ขนาดฟอนต์, มุมโค้ง, หัวข้อเมนู) อัปเดตเข้า OBS แบบเรียลไทม์ + ลิงก์ `.nip.io` สำหรับ TikTok LIVE Studio
+- **ปรับปรุงจอดำ (Blackout) & จอฟ้าอัปเดต (Fake Update)**: ใส่ไฟล์เสียงประกอบได้ และเมื่อส่งซ้ำระหว่างทำงานจะเป็นการ **บวกเวลา (+วินาที) ต่อเนื่องทันทีโดยไม่กระพริบ**
+- **เพิ่มคำสั่งระบบและฟีเจอร์ใหม่**:
+  - สั่ง **Restart เครื่อง** และ **Shutdown เครื่อง** (สามารถกดปุ่มหยุดฉุกเฉินเพื่อยกเลิกได้ทันที)
+  - สั่ง **เปิดโปรแกรมหรือเว็บไซต์อะไรก็ได้** ตามที่ตั้งค่าไว้
+  - ระบบ **ให้สิทธิ์พิมพ์แชทค้นหา Google / เปิดเว็บอัตโนมัติ** (เมื่อส่งของขวัญหรือทำตามเงื่อนไขที่กำหนด ข้อความแชทถัดไปของผู้ชมคนนั้นจะถูกเปิดค้นหาใน Google / เปิดเว็บให้ทันที)
+- **รองรับเงื่อนไข (Trigger) ครบ 5 แบบ**: ส่งของขวัญ (Gift), พิมพ์แชท/คีย์เวิร์ด (Chat), กดติดตามช่อง (Follow), กดไลก์ส่วนตัว (Individual Likes) และกดไลก์รวมทั้งไลฟ์ (Global Likes)
+- **อัปเกรดการเชื่อมต่อ TikTok Live เป็น `v2.5.0` (Protobuf v3)**: แก้ปัญหาเชื่อมต่อไลฟ์ไม่ได้ อ่านข้อความคอมเมนต์, `@username`, ของขวัญ, ไลก์, ติดตาม และยอดผู้ชมได้ครบถ้วน
+- **เพิ่มหน้า `About Me` ในโปรแกรม**: แสดงข้อมูลผู้พัฒนา, เวอร์ชัน, ปุ่มตรวจสอบอัปเดต, Changelog และข้อกฎหมายลิขสิทธิ์
+- **ปรับปรุงตัวติดตั้ง & แบรนด์**: ฝังโลโก้ `NKPNT STUDIO OFFICIAL` และชื่อผู้พัฒนาลงใน `.exe` (Windows Firewall แสดงชื่อ `NKPNT-LiveCore by NKPNT STUDIO OFFICIAL`), แก้ฟอนต์ภาษาไทยหน้า License เป็น RTF และแก้บั๊ก NSIS Memory Crash บน Windows 11 หายขาด
+
+### `v1.0.0`
+- เปิดตัว **NKPNT-LiveCore** เชื่อมต่อ TikTok Live โดยตรงไม่ต้องพึ่ง TikFinity
+- คลังของขวัญ TikTok ของแท้ 768+ รายการ พร้อมหน้าต่าง Gift Explorer ค้นหาด้วยชื่อ, ราคาเหรียญ และรูปภาพ
+- ระบบ Dormant Overlay ประหยัดสเป็กเครื่อง (Blackout, Image, Sound, Jumpscare, Fake Update) + คิว FIFO
+- ระบบสิริอ่านเม้น AI ภาษาไทย (หญิง/ชาย ปรับ Pitch & Rate ได้) และคลังค้นหาสื่อออนไลน์ (MyInstants / Pixabay)
+- ระบบตรวจสอบอัปเดตอัตโนมัติจาก GitHub Releases
+
+---
+
+## ⚖️ ลิขสิทธิ์และนโยบายการดำเนินการทางกฎหมาย (Copyright & Legal Notice)
+
+ซอฟต์แวร์ **NKPNT-LiveCore**, ซอร์สโค้ด, การออกแบบ UI/UX, โลโก้ และองค์ประกอบทั้งหมดเป็นลิขสิทธิ์ของ **NKPNT STUDIO OFFICIAL** (`Copyright © 2026 NKPNT STUDIO OFFICIAL`) เผยแพร่ภายใต้สัญญาอนุญาต **[MIT License](LICENSE)** โดยผู้ใช้งานหรือผู้ที่นำไปต่อยอด **ต้องคงข้อความแสดงลิขสิทธิ์และเครดิตผู้พัฒนาเดิมไว้ในทุกสำเนา**
+
+**หากตรวจพบการละเมิดลิขสิทธิ์** เช่น การดัดแปลง/Decompile แล้วลบเครดิตผู้สร้าง, แอบอ้างผลงานเป็นของตนเอง หรือนำไปจำหน่ายต่อโดยฝ่าฝืนเงื่อนไขสัญญาอนุญาต ทาง **NKPNT STUDIO OFFICIAL** ขอสงวนสิทธิ์ดำเนินการตามขั้นตอนทางกฎหมายดังนี้:
+1. **รวบรวมพยานหลักฐานดิจิทัล** (ไฟล์ที่ถูกละเมิด, ลิงก์เผยแพร่, ภาพหน้าจอ และประวัติ Git Commit / Hash ต้นฉบับ)
+2. **ส่งหนังสือแจ้งเตือน (Cease & Desist) และยื่นคำร้อง DMCA Takedown** ต่อแพลตฟอร์มที่เกี่ยวข้อง (GitHub, TikTok, YouTube, Facebook, โฮสติ้ง) เพื่อลบเนื้อหาและระงับบัญชีทันที
+3. **ดำเนินคดีตาม พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 และที่แก้ไขเพิ่มเติม** รวมถึง **พ.ร.บ. คอมพิวเตอร์** ทั้งทางแพ่ง (เรียกร้องค่าเสียหาย) และทางอาญาจนถึงที่สุด
 
 ---
 
