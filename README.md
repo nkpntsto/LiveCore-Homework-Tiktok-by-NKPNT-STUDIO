@@ -86,25 +86,6 @@
 
 ---
 
-## 🛠️ สำหรับผู้พัฒนา: วิธี Build ไฟล์ `setup.exe` และปล่อย Release ใหม่
-
-> สำหรับเจ้าของโปรเจกต์ที่ต้องการอัปโหลดเฉพาะไฟล์ `setup.exe` ขึ้นหน้า GitHub Releases เพื่อให้โปรแกรมของผู้ใช้ทุกคนเด้งแจ้งเตือนอัปเดตอัตโนมัติ:
-
-1. **ตั้งชื่อ GitHub Repository ของคุณ** ในไฟล์ `package.json` ที่บรรทัด `"githubRepo"` (เช่น `"githubRepo": "YourUsername/YourRepoName"`)
-2. **เพิ่มเลขเวอร์ชัน** ใน `package.json` เช่น เปลี่ยนจาก `"version": "1.0.0"` เป็น `"version": "1.0.1"`
-3. **รันคำสั่ง Build เพื่อสร้างไฟล์ตัวติดตั้ง `setup.exe`:**
-   ```powershell
-   npm.cmd run build
-   ```
-   ไฟล์ตัวติดตั้งจะถูกสร้างไว้ในโฟลเดอร์ `dist/NKPNT-LiveCore-Setup-1.0.1.exe`
-4. **สร้าง Release ใหม่บน GitHub:**
-   - เข้าไปที่แท็บ **Releases** บน GitHub > กด **Draft a new release**
-   - ตั้ง **Tag version** ให้ตรงกับเวอร์ชันใหม่ เช่น `v1.0.1`
-   - ลากไฟล์ `NKPNT-LiveCore-Setup-1.0.1.exe` (หรือเปลี่ยนชื่อเป็น `setup.exe`) ใส่ในช่อง Assets แล้วกด **Publish release**
-5. **เสร็จสมบูรณ์!** เมื่อผู้ใช้งานเปิดโปรแกรม (หรือใช้งานอยู่) โปรแกรมจะตรวจสอบ GitHub API และเด้งหน้าต่างแจ้งเตือน **"มีอัปเดตเวอร์ชันใหม่ (v1.0.1)"** ให้กดดาวน์โหลดได้ทันที
-
----
-
 ## 💻 ความต้องการของระบบ
 
 - **OS**: Windows 10 / Windows 11 (64-bit)
