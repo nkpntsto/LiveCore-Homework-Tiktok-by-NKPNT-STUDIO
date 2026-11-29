@@ -9,7 +9,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/NKPNT/NKPNT-LiveCore/releases/latest">
+    <a href="https://github.com/nkpntsto/LiveCore-Homework-Tiktok-by-NKPNT-STUDIO/releases/latest">
       <img src="https://img.shields.io/github/v/release/NKPNT/NKPNT-LiveCore?style=for-the-badge&color=00d2ff&label=Latest%20Release" alt="Latest Release" />
     </a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20(64--bit)-3b82f6?style=for-the-badge&logo=windows" alt="Windows" />
@@ -17,7 +17,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/NKPNT/NKPNT-LiveCore/releases/latest">
+    <a href="https://github.com/nkpntsto/LiveCore-Homework-Tiktok-by-NKPNT-STUDIO/releases/latest">
       <strong>⬇️ ดาวน์โหลดตัวติดตั้งเวอร์ชันล่าสุด (Setup.exe)</strong>
     </a>
   </p>
@@ -55,7 +55,7 @@
 
 ## 📥 วิธีดาวน์โหลดและติดตั้ง (สำหรับผู้ใช้งานทั่วไป)
 
-1. ไปที่หน้า **[Releases](https://github.com/NKPNT/NKPNT-LiveCore/releases/latest)** ด้านขวาของหน้านี้
+1. ไปที่หน้า **[Releases](https://github.com/nkpntsto/LiveCore-Homework-Tiktok-by-NKPNT-STUDIO/releases/latest)** ด้านขวาของหน้านี้
 2. ดาวน์โหลดไฟล์ **`NKPNT-LiveCore-Setup-x.x.x.exe`** (หรือ `setup.exe`)
 3. ดับเบิลคลิกไฟล์ติดตั้งและกด `Next` จนเสร็จสิ้น
 4. เปิดโปรแกรม **NKPNT-LiveCore** จากหน้าจอ Desktop ได้เลย *(ต้องเชื่อมต่ออินเทอร์เน็ตขณะใช้งาน)*
