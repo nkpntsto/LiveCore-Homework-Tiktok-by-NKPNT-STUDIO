@@ -94,7 +94,18 @@
 
 ## 📋 ประวัติการอัปเดต (Changelog)
 
-### `v1.2.1` (Latest — Scrollable Sidebar & Dedicated Gift Pages)
+### `v1.2.2` (Latest — Dual Theme ฟ้า-ขาว/ฟ้า-ดำ, Unlimited MC Commands, Goal Bar & Ultra-Low CPU)
+- **🎨 ระบบสลับ 2 ธีม (ฟ้า-ขาว / ฟ้า-ดำ) + Tailwind CSS แบบ Offline-Safe 100%**:
+  - เพิ่มปุ่มสลับธีม **☀️ โหมดสว่าง (ฟ้า-ขาว)** และ **🌙 โหมดมืด (ฟ้า-ดำ)** ใช้งานได้ทั้งหน้า Login, หน้าเลือกโหมด และ Dashboard (จำค่าในเครื่อง ใช้งานออฟไลน์ได้ไม่พึ่ง CDN)
+- **⚡ Ultra-Low CPU / Zero-GPU Optimization (ลื่นบน i3 Gen 3 / 2-Core)**:
+  - ใช้ GPU 0% เหลือให้เกมเต็ม 100%, แก้บั๊ก software-rasterizer, ย่อหน้าต่าง Overlay เหลือ `1×1 px` ตอน Idle, ตัด CSS Blur/Shadow หนักๆ, ตัด JSON 200KB ซ้ำใน Socket.IO, Lazy-Load โหมดเกม และแก้รูปของขวัญ TikTok CDN กระพริบด้วย `no-referrer` + Hash Map `O(1)`
+- **🧱 ระบบ Minecraft Multi-Line Commands ไม่จำกัด + ดีเลย์รายช่อง + คำสั่งปลั๊กอิน `/survival`**:
+  - ช่อง Command `<textarea>` ใหญ่เขียนได้หลายบรรทัดต่อกัน เพิ่มช่อง `#1, #2, #3...` ได้ไม่จำกัด พร้อมตั้ง **ดีเลย์ก่อนรัน (ms)** แยกแต่ละช่อง หรือพิมพ์ `delay 1500` / `wait 2s` คั่นกลางบรรทัด, Repetition, Interval และ Gift Multiplier
+  - อัปเกรดและคอมไพล์ `NKPNT-LiveCore-Bridge.jar` ใหม่รองรับ `/survival` & `/livecore` 11 คำสั่ง (`tntbox`, `tntrain`, `creeper`, `zombie`, `mob`, `lightning`, `launch`, `jail`, `heal`, `diamond`, `title`)
+- **🏆 สถิติรอบไลฟ์ & Top Gifters + 🎯 แถบเป้าหมาย (`/obs-goal`) + ⏸️ ปุ่มพักเอฟเฟกต์ + 🎞️ ป้าย `/obs-gift` เลื่อนขึ้นนุ่มนวล**:
+  - แสดงเหรียญรวม, ของขวัญ, ไลก์, ผู้ติดตาม และ Top Gifters สดๆ, เพิ่มหน้า OBS แถบเป้าหมาย `/obs-goal`, ปุ่มพักเอฟเฟกต์ชั่วคราวโดยไม่ตัด Live, และป้าย `/obs-gift` แสดงพอดี 5 รายการพร้อมเลื่อนขึ้นอัตโนมัติไร้รอยต่อไม่กระพริบเมื่อมี 6 รายการขึ้นไป
+
+### `v1.2.1` (Scrollable Sidebar & Dedicated Gift Pages)
 - **แก้ไข Sidebar เลื่อนขึ้น-ลงได้ลื่นไหล**: เพิ่ม Scrollbar ให้รายการเมนูใน Sidebar และปักหมุดส่วนหัว + แถบโปรไฟล์/ปุ่ม `STOP ALL` ไว้ด้านล่างเสมอ ไม่ล้นจอเมื่อเมนูยาว
 - **แยกหน้าตั้งค่าของขวัญออกมาเป็นหน้าของมันเองทั้ง 2 โหมด**:
   - โหมดไลฟ์ทำการบ้าน: แยก **`🎁 ตั้งค่าของขวัญ (Gift Rules)`** กับ **`⛓️ มินิเกมโซ่ & ทดสอบแกล้ง`** เป็นคนละแท็บ
