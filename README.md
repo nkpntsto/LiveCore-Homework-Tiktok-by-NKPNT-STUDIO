@@ -26,7 +26,7 @@
 
 ---
 
-## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.2.5)
+## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.2.6)
 
 - **⚡ Instant Gift Trigger (0ms — ส่งปุ๊บมาปั๊บ!)**:
   - เปลี่ยนระบบจับของขวัญ TikTok Live เป็นโหมดยิงทันทีพร้อม **Delta Streak Tracker** ไม่ต้องรอจบคอมโบ 4 วินาที และไม่ยิงซ้ำ
@@ -107,7 +107,16 @@
 
 ## 📋 ประวัติการอัปเดต (Changelog)
 
-### `v1.2.5` (Latest — Safe Server Exit Guard, End Task Button & In-Game Chat/Gift Relay)
+### `v1.2.6` (Latest — Visible Updater Progress Bar, Clean `tellraw` Chat/Gift Relay & Auto `execute at`)
+- **📊 หน้าต่างแถบ Loading กำลังติดตั้งอัปเดต (Visible Auto-Updater Window)**:
+  - เพิ่มหน้าต่าง WinForms ธีมสีกรม-ฟ้าพร้อม **แถบ Marquee Loading เคลื่อนไหวชัดเจน** แสดงสถานะตลอดช่วงติดตั้งหลังกด Yes (ไม่หายไปติดตั้งแบบลับๆ แล้ว) พร้อมเปิดโปรแกรมเวอร์ชันใหม่อัตโนมัติเมื่อเสร็จ
+- **💬 แสดงแชทไลฟ์ & ของขวัญในเกมด้วย `tellraw @a` + ลบข้อความ `เสก...` ซ้ำในปลั๊กอิน**:
+  - คอมไพล์ `NKPNT-LiveCore-Bridge.jar` ใหม่: ลบข้อความ `{nickname} เสก ...` ออกทั้งหมด, แก้ `tntbox`/`tntrain` ให้รองรับ PaperMC 1.21–26.x (`EntityType.TNT`), และแก้ `/survival lightning` ให้มี Fallback `execute at <player> run summon minecraft:lightning_bolt ~ ~ ~`
+  - ของขวัญทุกชิ้นแสดงในแชทเกมเป็น **`{nickname} ส่ง {gift} จำนวน {s}x`** (แก้ไขเองได้) และแชทไลฟ์สดแสดงเป็น **`{nickname}: ข้อความแชท`** ด้วย `tellraw @a` แบบไม่มี `[Server]` นำหน้า
+- **🧭 Auto `execute at {playername} run` + อัปเดต ⭐ Default Starter Preset (Minecraft)**:
+  - เติม `execute at {playername} run` อัตโนมัติให้กับคำสั่งอิงตำแหน่ง (`summon`, `setblock`, `fill`, `particle`) โดยไม่กระทบคำสั่ง `give`, `effect`, `tp`, `survival` พร้อมอัปเดต Default Starter Preset ของโหมด Minecraft ให้ใช้ `/survival` และ `execute at {playername}` ครบชุด
+
+### `v1.2.5` (Safe Server Exit Guard, End Task Button & In-Game Chat/Gift Relay)
 - **🛡️ แจ้งเตือนก่อนปิดโปรแกรมเมื่อ Minecraft Server รันอยู่ + สั่ง `stop` เซฟโลกอัตโนมัติ**:
   - แก้ไข API `/api/minecraft/status` ให้ทำงานร่วมกับ Electron Close Guard ได้ 100%: หากกดปิดโปรแกรม (X) ขณะ Server เปิดอยู่ จะเด้งถามยืนยัน กด **ตกลง** จะสั่ง `stop` เซฟโลกและปิด Server ให้ก่อนปิดโปรแกรม กด **ยกเลิก** จะไม่ปิดโปรแกรม
 - **💀 ปุ่ม `End Task (ปิดค้าง)` ในหน้าควบคุม Server**:
