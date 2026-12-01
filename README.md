@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="logo.png" alt="NKPNT-LiveCore Logo" width="150" height="150" />
+  <img src="1.png" alt="NKPNT-LiveCore Logo" width="150" height="150" />
 
   <h1>NKPNT-LiveCore</h1>
   <p>
@@ -94,7 +94,13 @@
 
 ## 📋 ประวัติการอัปเดต (Changelog)
 
-### `v1.2.0` (Latest — Mode Switcher, Minecraft All-in-One, Chain Lock Minigame & SQL Presets)
+### `v1.2.1` (Latest — Scrollable Sidebar & Dedicated Gift Pages)
+- **แก้ไข Sidebar เลื่อนขึ้น-ลงได้ลื่นไหล**: เพิ่ม Scrollbar ให้รายการเมนูใน Sidebar และปักหมุดส่วนหัว + แถบโปรไฟล์/ปุ่ม `STOP ALL` ไว้ด้านล่างเสมอ ไม่ล้นจอเมื่อเมนูยาว
+- **แยกหน้าตั้งค่าของขวัญออกมาเป็นหน้าของมันเองทั้ง 2 โหมด**:
+  - โหมดไลฟ์ทำการบ้าน: แยก **`🎁 ตั้งค่าของขวัญ (Gift Rules)`** กับ **`⛓️ มินิเกมโซ่ & ทดสอบแกล้ง`** เป็นคนละแท็บ
+  - โหมดไลฟ์เกม Minecraft: แยก **`🧱 Minecraft Server & ปลั๊กอิน`** กับ **`🎁 ตั้งค่าของขวัญ (Minecraft)`** เป็นคนละแท็บ
+
+### `v1.2.0` (Mode Switcher, Minecraft All-in-One, Chain Lock Minigame & SQL Presets)
 - **หน้าเลือกโหมดหลัง Login (`/mode`) & ปุ่มสลับโหมดบน Sidebar**:
   - เลือกระหว่าง **📚 โหมดไลฟ์ทำการบ้าน/แกล้งหน้าจอ** และ **🎮 โหมดไลฟ์เกม (Minecraft)** สลับโหมดได้ทันทีโดยไม่ต้องรีสตาร์ทโปรแกรม
 - **⛓️ มินิเกมล็อกหน้าจอด้วยโซ่ + จอฟ้า BSOD (Chain Lock Minigame)**:
