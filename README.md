@@ -26,14 +26,15 @@
 
 ---
 
-## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.2.4)
+## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.2.5)
 
 - **⚡ Instant Gift Trigger (0ms — ส่งปุ๊บมาปั๊บ!)**:
   - เปลี่ยนระบบจับของขวัญ TikTok Live เป็นโหมดยิงทันทีพร้อม **Delta Streak Tracker** ไม่ต้องรอจบคอมโบ 4 วินาที และไม่ยิงซ้ำ
 - **🧱 โหมดไลฟ์เกม Minecraft ครบวงจร**:
   - รองรับตัวแปร `{playername}` ดึงจากช่องตั้งชื่อผู้เล่นในโปรแกรม (เช่น `execute at {playername} run summon minecraft:lightning_bolt ~ ~ ~`)
   - Default Preset ใช้คำสั่งปลั๊กอิน **`/survival`** สั้นและแรง (`tntbox`, `creeper`, `lightning`, `zombie`, `tntrain`, `launch`, `jail`, `heal`, `diamond`, `title`)
-  - ปุ่ม **เปิด/ปิด Server รวมในปุ่มเดียว** (เขียว = เปิด / แดง = ปิด) + ปุ่ม **Restart Server** + แจ้งเตือนก่อนปิดโปรแกรมหาก Server ยังรันอยู่ (สั่ง `stop` เซฟโลกให้อัตโนมัติ)
+  - **ประกาศของขวัญทุกชิ้นเข้าแชทเกม** (`{nickname} ส่ง {gift} จำนวน {s}` แก้ไขเองได้ ไม่ซ้ำกับคำสั่งปลั๊กอิน) และ **ส่งแชทไลฟ์สด TikTok เข้าแชทเกม** (`{nickname}: {comment}`)
+  - ปุ่ม **เปิด/ปิด Server รวมในปุ่มเดียว** (เขียว = เปิด / แดง = ปิด) + ปุ่ม **Restart Server** + ปุ่ม **💀 End Task (ปิด Java ค้าง)** + แจ้งเตือนก่อนปิดโปรแกรมหาก Server ยังรันอยู่ (สั่ง `stop` เซฟโลกให้อัตโนมัติ)
   - แผงจัดการ **Whitelist & OP** (เปิด/ปิด, เพิ่ม/ลบรายชื่อ) และ **Raw `server.properties` Editor** แก้ไขได้ครบทุกบรรทัด
   - ช่องคำสั่ง Multi-Line ไม่จำกัด + ดีเลย์รายช่อง (`delay`/`wait`) + ติดตั้ง PaperMC / Java 21–25 / Modrinth & CurseForge Plugin & Datapack อัตโนมัติ
 - **🎨 Dual Theme (ฟ้า-ขาว / ฟ้า-ดำ) + Ultra-Low CPU / Zero-GPU (0% GPU)**
@@ -106,7 +107,30 @@
 
 ## 📋 ประวัติการอัปเดต (Changelog)
 
-### `v1.2.2` (Latest — Dual Theme ฟ้า-ขาว/ฟ้า-ดำ, Unlimited MC Commands, Goal Bar & Ultra-Low CPU)
+### `v1.2.5` (Latest — Safe Server Exit Guard, End Task Button & In-Game Chat/Gift Relay)
+- **🛡️ แจ้งเตือนก่อนปิดโปรแกรมเมื่อ Minecraft Server รันอยู่ + สั่ง `stop` เซฟโลกอัตโนมัติ**:
+  - แก้ไข API `/api/minecraft/status` ให้ทำงานร่วมกับ Electron Close Guard ได้ 100%: หากกดปิดโปรแกรม (X) ขณะ Server เปิดอยู่ จะเด้งถามยืนยัน กด **ตกลง** จะสั่ง `stop` เซฟโลกและปิด Server ให้ก่อนปิดโปรแกรม กด **ยกเลิก** จะไม่ปิดโปรแกรม
+- **💀 ปุ่ม `End Task (ปิดค้าง)` ในหน้าควบคุม Server**:
+  - เพิ่มปุ่มกดยืนยัน 2 ครั้งสำหรับบังคับปิดโปรเซส `java.exe` ที่ค้างอยู่ในพื้นหลังทันที (ไม่ต้องเปิด Task Manager เอง)
+- **💬 ประกาศของขวัญทุกชิ้นเข้าแชทเกม + ส่งแชทไลฟ์สด TikTok เข้าแชทเกม Minecraft**:
+  - ประกาศของขวัญทุกชิ้นเข้าแชทเกมอัตโนมัติ (ค่าเริ่มต้น `{nickname} ส่ง {gift} จำนวน {s}` แก้ไขข้อความเองได้) และไม่ประกาศซ้ำหากกฎนั้นใช้คำสั่งปลั๊กอิน `/survival` หรือ `/livecore` อยู่แล้ว
+  - ส่งข้อความคอมเมนต์จากไลฟ์ TikTok เข้าแชทเกมแบบเรียลไทม์ (`{nickname}: {comment}` เปิด/ปิดและแก้ไขรูปแบบได้)
+
+### `v1.2.4` (Instant 0ms Gift Trigger, `{playername}`, Whitelist/OP & GitHub CDN Sync)
+- **⚡ Instant Gift Trigger (0ms — ส่งปุ๊บทำงานปั๊บ แก้ดีเลย์ 4 วินาที)**:
+  - เปลี่ยนโหมดเริ่มต้นเป็น `immediate` พร้อม **Delta Streak Tracker** ยิงเอฟเฟกต์/คำสั่งทันทีที่ของขวัญเด้ง ไม่ต้องรอจบคอมโบ 4 วินาทีและไม่ยิงซ้ำ
+- **🧱 Minecraft `{playername}` + Default Preset แบบ Plugin `/survival` + รวมปุ่ม เปิด/ปิด + Restart Server**:
+  - เพิ่มช่องกรอกชื่อผู้เล่นในเกม (`{playername}`) ใช้ได้กับคำสั่งอย่าง `execute at {playername} run summon minecraft:lightning_bolt ~ ~ ~`
+  - เปลี่ยน Default Preset ของ Minecraft ให้ใช้คำสั่งปลั๊กอิน `/survival` สั้นและแรง (`tntbox`, `creeper`, `lightning`, `zombie`, `tntrain`, `launch`)
+  - รวมปุ่ม เปิด/ปิด Server เป็นปุ่มเดียว (เขียว = เปิด / แดง = ปิด) พร้อมปุ่ม **Restart Server**, เปิด **Raw `server.properties` Editor** เต็มไฟล์, และเพิ่มแผง **Whitelist & OP Manager** (เปิด/ปิด, เพิ่ม/ลบรายชื่อ)
+- **🌐 เว็บ Portal ซิงค์ตรงจาก GitHub Releases (GitHub CDN ความเร็วสูง)**:
+  - หน้าเว็บและหน้า `/admin` ซิงค์เวอร์ชันล่าสุดจาก GitHub Releases โดยตรง พร้อมปุ่ม **ดูเวอร์ชันเก่าทั้งหมดบน GitHub ↗** และปุ่ม **ซิงค์จาก GitHub ทันที**
+
+### `v1.2.3` (Official Web Portal Auto-Update & Markdown Changelog)
+- **🚀 เชื่อมต่อระบบตรวจสอบอัปเดต (Auto-Updater) กับ Official Web Portal**:
+  - รองรับการตรวจสอบอัปเดตและดาวน์โหลดติดตั้งอัตโนมัติ (1-Click Silent Install `/S`) พร้อมแสดงผล Changelog แบบ **GitHub-style Markdown** (`#`, `##`, `###`, `---`, `**bold**`, `` `code` ``)
+
+### `v1.2.2` (Dual Theme ฟ้า-ขาว/ฟ้า-ดำ, Unlimited MC Commands, Goal Bar & Ultra-Low CPU)
 - **🎨 ระบบสลับ 2 ธีม (ฟ้า-ขาว / ฟ้า-ดำ) + Tailwind CSS แบบ Offline-Safe 100%**:
   - เพิ่มปุ่มสลับธีม **☀️ โหมดสว่าง (ฟ้า-ขาว)** และ **🌙 โหมดมืด (ฟ้า-ดำ)** ใช้งานได้ทั้งหน้า Login, หน้าเลือกโหมด และ Dashboard (จำค่าในเครื่อง ใช้งานออฟไลน์ได้ไม่พึ่ง CDN)
 - **⚡ Ultra-Low CPU / Zero-GPU Optimization (ลื่นบน i3 Gen 3 / 2-Core)**:
