@@ -26,8 +26,20 @@
 
 ---
 
-## ✨ ฟีเจอร์เด่นทั้งหมด
+## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.2.4)
 
+- **⚡ Instant Gift Trigger (0ms — ส่งปุ๊บมาปั๊บ!)**:
+  - เปลี่ยนระบบจับของขวัญ TikTok Live เป็นโหมดยิงทันทีพร้อม **Delta Streak Tracker** ไม่ต้องรอจบคอมโบ 4 วินาที และไม่ยิงซ้ำ
+- **🧱 โหมดไลฟ์เกม Minecraft ครบวงจร**:
+  - รองรับตัวแปร `{playername}` ดึงจากช่องตั้งชื่อผู้เล่นในโปรแกรม (เช่น `execute at {playername} run summon minecraft:lightning_bolt ~ ~ ~`)
+  - Default Preset ใช้คำสั่งปลั๊กอิน **`/survival`** สั้นและแรง (`tntbox`, `creeper`, `lightning`, `zombie`, `tntrain`, `launch`, `jail`, `heal`, `diamond`, `title`)
+  - ปุ่ม **เปิด/ปิด Server รวมในปุ่มเดียว** (เขียว = เปิด / แดง = ปิด) + ปุ่ม **Restart Server** + แจ้งเตือนก่อนปิดโปรแกรมหาก Server ยังรันอยู่ (สั่ง `stop` เซฟโลกให้อัตโนมัติ)
+  - แผงจัดการ **Whitelist & OP** (เปิด/ปิด, เพิ่ม/ลบรายชื่อ) และ **Raw `server.properties` Editor** แก้ไขได้ครบทุกบรรทัด
+  - ช่องคำสั่ง Multi-Line ไม่จำกัด + ดีเลย์รายช่อง (`delay`/`wait`) + ติดตั้ง PaperMC / Java 21–25 / Modrinth & CurseForge Plugin & Datapack อัตโนมัติ
+- **🎨 Dual Theme (ฟ้า-ขาว / ฟ้า-ดำ) + Ultra-Low CPU / Zero-GPU (0% GPU)**
+  - ลื่นแม้บนคอมสเป็กเก่า i3 Gen 3 / 2-Core เหลือการ์ดจอให้เกมและ OBS เต็ม 100%
+- **🌐 เว็บ Portal ซิงค์ GitHub Releases (GitHub CDN ความเร็วสูง)**
+  - หน้าเว็บและระบบ Auto-Update ในโปรแกรมดึงเวอร์ชันล่าสุดจาก GitHub Releases โดยตรง โหลดเต็มสปีดผ่าน GitHub CDN
 - **🔗 เชื่อมต่อ TikTok Live โดยตรง (Direct Connection)**
   - ไม่ต้องเปิดเว็บหรือติดตั้งโปรแกรมเสริมอย่าง TikFinity ใส่แค่ `@username` กดเชื่อมต่อได้ทันที
 - **🎁 คลังของขวัญ TikTok ของแท้ครบทุกชิ้น (768+ รายการ)**
