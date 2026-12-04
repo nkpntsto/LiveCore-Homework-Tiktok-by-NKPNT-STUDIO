@@ -26,7 +26,7 @@
 
 ---
 
-## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.3.1)
+## ✨ ฟีเจอร์เด่นทั้งหมด (อัปเดตล่าสุด v1.3.3)
 
 - **⚡ Instant Gift Trigger (0ms — ส่งปุ๊บมาปั๊บ!)**:
   - เปลี่ยนระบบจับของขวัญ TikTok Live เป็นโหมดยิงทันทีพร้อม **Delta Streak Tracker** ไม่ต้องรอจบคอมโบ 4 วินาที และไม่ยิงซ้ำ
@@ -107,7 +107,29 @@
 
 ## 📋 ประวัติการอัปเดต (Changelog)
 
-### `v1.3.1` (Latest — Minecraft Gift SFX, Blackout/FakeUpdate Audio & Dedicated Chain-Lock Sound)
+### `v1.3.3` (Latest — Pro Plan 29฿/เดือน, Mobile-to-PC Slip, Discord 1-Click Approve, 15-Event Default Presets & Minimum Version Gate)
+- **👑 ระบบสมาชิก NKPNT-LiveCore Pro (29 บาท / 30 วัน) ซื้อได้ทั้งในโปรแกรมและหน้าเว็บ `/billing`**:
+  - **Free Plan**: สร้าง Event ได้สูงสุด **15 อัน**, **สิริอ่านเม้น AI TTS ฟรี 20 คอมเม้น/วัน** (รีเซ็ตเที่ยงคืนเวลาไทย)
+  - **Pro Plan (29฿/เดือน)**: ปลดล็อก Event **ไม่จำกัด**, สิริอ่านเม้น **ไม่จำกัดต่อวัน**, และเปิดเล่นเกมไลฟ์สด **NKPNT Games Launcher** ครบทุกเกม
+  - **PromptPay QR + สแกน QR แนบสลิปจากมือถือส่งเข้าคอม + Redeem Code**: สร้าง PromptPay QR มาตรฐาน (`promptpay-qr`), สแกน QR จากมือถือแนบสลิปส่งเข้าหน้าต่างโปรแกรม/เว็บคอมได้โดยตรงไม่ต้องย้ายไฟล์, กันสลิปซ้ำด้วย SHA-256 + SlipOK, แจ้งเตือนลง **Discord Webhook พร้อมรูปสลิปและปุ่มกดอนุมัติ/ปฏิเสธใน 1 คลิก** + หน้า `/admin` อนุมัติและสร้าง Redeem Code
+  - **SuperAdmin Auto-Unlock**: ล็อกอินด้วยอีเมลแอดมิน (`ADMIN_EMAILS` / ตาราง `admins`) ขึ้นป้าย **SuperAdmin** และปลดล็อกทุกฟีเจอร์อัตโนมัติ
+- **⭐ อัปเกรด Default Starter Preset จัดเต็มทุกโหมด (12–15 Events)**:
+  - โหมดทำการบ้าน **15 Events**, โหมด Minecraft **15 Events** (พร้อมเสียง SFX), และโหมด Games Launcher เกมละ **12 Events** ครบทั้ง 4 เกม (รวม 48 Events + 12 ช่องวงล้อ)
+- **🔒 ระบบบังคับเวอร์ชันขั้นต่ำ (`MIN_APP_VERSION >= 1.3.3`)**:
+  - ตรวจสอบเวอร์ชันฝั่ง `auth-server` ทุกคำขอและการล็อกอิน (ทั้ง Email/Password และ Google OAuth) **ป้องกันไม่ให้เวอร์ชันเก่ากว่าที่กำหนด (รวมถึงไฟล์เก่าบน GitHub) เข้าใช้งานโปรแกรมได้** และแสดงหน้าจอบังคับอัปเดต 1 คลิก
+
+### `v1.3.2` (UI/UX Pro Max Studio Redesign, Collapsible Sidebar, Dark-Mode Installer & GitHub Auto-Update Fix)
+- **🎨 ยกระดับ UX/UI ตามมาตรฐาน UI/UX Pro Max (Zero-GPU Safe)**:
+  - ปรับปรุงระบบฟอนต์เพิ่ม **`Chakra Petch`** สำหรับหัวข้อหลัก/KPI (`tabular-nums`), เพิ่ม **WCAG AA Keyboard Focus Ring (`:focus-visible`)** และรองรับ `prefers-reduced-motion` ทั้งธีมมืดและธีมสว่าง
+  - จัดระเบียบแถบเมนูด้านข้างเป็น **4 หมวดพับ/กางได้** (`STUDIO`, `LIVE`, `CONNECT`, `SYSTEM`) พร้อมปุ่ม **เปิด-ปิด Sidebar** บน Top Header และคีย์ลัด **`Ctrl + B`** (จำสถานะอัตโนมัติ + รองรับโหมด Slide-over Drawer เมื่อย่อหน้าต่าง)
+- **🖱️ แก้ไขปุ่มสลับโหมดการทำงาน (`การบ้าน` / `MC` / `เกม`) ให้กดติด 100% ทุกครั้ง**:
+  - เปลี่ยนจาก `<a>` เป็น `<button>` + ปิด `-webkit-user-drag` ป้องกันอาการเมาส์ขยับแล้วลากลิงก์ใน Electron และเพิ่ม `Cache-Control: no-store` พร้อม cache-busting ทุกครั้งที่สลับโหมด
+- **🚀 แก้ไขระบบตรวจสอบอัปเดต GitHub Releases ไม่แจ้งเตือนเวอร์ชันใหม่**:
+  - เปลี่ยน `/api/check-update` ให้ตรวจสอบทั้ง **GitHub Releases (`/releases?per_page=10`)** และ **Portal** พร้อมกัน (`Promise.allSettled`) แล้วเลือกเวอร์ชันที่ใหม่ที่สุดเสมอ พร้อมระบบ Fallback อ่าน Redirect Header จาก `github.com/<repo>/releases/latest` เพื่อหลบ GitHub API Rate Limit และเชื่อมปุ่มตรวจสอบอัปเดตเข้ากับหน้าต่างติดตั้ง 1 คลิก
+- **🖤 ตัวติดตั้ง & ถอนการติดตั้งโหมดมืดโฉมใหม่ (Dark-Mode NSIS Installer & Uninstaller)**:
+  - ออกแบบหน้าจอ **Install / Uninstall** ธีมมืด **Obsidian Navy (`#0B1220`) + Sky Cyan (`#38BDF8`)** พร้อมแถบ Title Bar มืดสำหรับ Windows 10/11 (`DwmSetWindowAttribute`), ภาพ Sidebar โลโก้ NKPNT-LiveCore และแถบโหลดแบบ Smooth
+
+### `v1.3.1` (Minecraft Gift SFX, Blackout/FakeUpdate Audio & Dedicated Chain-Lock Sound)
 - **🔊 เสียงประกอบของขวัญโหมด Minecraft (SFX)**:
   - เพิ่มช่องเลือกเสียงจากคลังเสียงในฟอร์มตั้งกฎ Minecraft (รองรับ `🔇 ไม่เล่นเสียง`, `🎲 สุ่มเสียงจากคลังเสียง`, หรือเลือกไฟล์เสียงเฉพาะของแต่ละกฎ) พร้อมแถบปรับ **ความดัง (`10%–100%`)** และปุ่ม **▶ ฟัง** ตัวอย่างเสียงทันที
   - เล่นเสียงเรียลไทม์ผ่าน `mc-play-sound` โดย**ไม่ดึงโฟกัสออกจากเกม Minecraft**, รองรับการเล่นเสียงซ้อนกันเมื่อคนดูรัวของขวัญ, และรองรับ **กฎเล่นเสียงอย่างเดียว** (ไม่ต้องใส่คำสั่งในเกมก็บันทึกได้)
